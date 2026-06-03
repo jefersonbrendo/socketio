@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat em Tempo Real</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+
+  <!-- Modal de entrada -->
+  <div id="join-modal" class="modal-overlay">
+    <div class="modal">
+      <h2>💬 Chat em Tempo Real</h2>
+      <p>Digite seu nome para entrar</p>
+      <input id="username-input" type="text" placeholder="Seu nome..." maxlength="20" autocomplete="off" />
+      <button id="join-btn">Entrar no Chat</button>
+    </div>
+  </div>
+
+  <!-- App principal -->
+  <div id="app" class="hidden">
+    <header>
+      <div class="header-left">
+        <span class="logo">💬</span>
+        <span class="title">Chat em Tempo Real</span>
+      </div>
+      <div class="header-right">
+        <span id="online-count" class="online-badge">🟢 1 online</span>
+        <button id="theme-btn" title="Alternar tema">🌙</button>
+      </div>
+    </header>
+
+    <div id="messages"></div>
+
+    <div id="typing-indicator" class="hidden"></div>
+
+    <footer>
+      <div class="emoji-wrapper">
+        <button id="emoji-btn" title="Emojis">😊</button>
+        <div id="emoji-picker" class="hidden">
+          <span>😀</span><span>😂</span><span>😍</span><span>🥰</span>
+          <span>😎</span><span>😭</span><span>🤔</span><span>😴</span>
+          <span>👍</span><span>👎</span><span>🙌</span><span>🤝</span>
+          <span>🔥</span><span>💡</span><span>✅</span><span>❌</span>
+          <span>❤️</span><span>💔</span><span>🎉</span><span>🚀</span>
+        </div>
+      </div>
+      <input id="message-input" type="text" placeholder="Digite uma mensagem..." maxlength="500" autocomplete="off" />
+      <button id="send-btn">Enviar</button>
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
